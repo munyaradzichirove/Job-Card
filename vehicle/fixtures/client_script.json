@@ -1,0 +1,156 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Job Quote",
+  "enabled": 1,
+  "modified": "2026-03-18 16:05:17.172692",
+  "module": "Vehicle",
+  "name": "Job Quote Dynamic Labels",
+  "script": "frappe.ui.form.on(\"Job Quote\", {\n    refresh(frm) {\n        update_all_task_labels(frm);\n    },\n\n    // listen to any task field change dynamically\n    task1_name(frm) { update_task_label(frm, 1); },\n    task2_name(frm) { update_task_label(frm, 2); },\n    task3_name(frm) { update_task_label(frm, 3); },\n    task4_name(frm) { update_task_label(frm, 4); },\n    task5_name(frm) { update_task_label(frm, 5); },\n});\n\n// loop through all tasks\nfunction update_all_task_labels(frm) {\n    for (let i = 1; i <= 5; i++) {\n        update_task_label(frm, i);\n    }\n}\n\nfunction update_task_label(frm, taskNum) {\n    let field_name = `task${taskNum}_name`;\n    let section_fieldname = `task_${taskNum}_section`;\n    let value = frm.doc[field_name] || `Task ${taskNum}`;\n    let label_text = `Task${taskNum} - ${value}`;\n\n    // Update metadata\n    frm.set_df_property(section_fieldname, \"label\", label_text);\n\n    // Force UI update without breaking arrow\n    setTimeout(() => {\n        let section = frm.fields_dict[section_fieldname];\n        if (section && section.wrapper) {\n            let header = $(section.wrapper).find(\".section-head\");\n\n            // Remove old text nodes\n            header.contents().filter(function() {\n                return this.nodeType === 3;\n            }).remove();\n\n            // Insert new label after the arrow\n            let arrow = header.find(\".caret\");\n            if (arrow.length) {\n                arrow.after(\" \" + label_text);\n            } else {\n                header.prepend(label_text + \" \");\n            }\n        }\n    }, 50);\n}",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "GRV",
+  "enabled": 1,
+  "modified": "2026-03-18 16:06:37.537906",
+  "module": "Vehicle",
+  "name": "GRV Dynamic Labels",
+  "script": "frappe.ui.form.on(\"GRV\", {\n    refresh(frm) {\n        update_all_task_labels(frm);\n    },\n\n    // listen to any task field change dynamically\n    task1_name(frm) { update_task_label(frm, 1); },\n    task2_name(frm) { update_task_label(frm, 2); },\n    task3_name(frm) { update_task_label(frm, 3); },\n    task4_name(frm) { update_task_label(frm, 4); },\n    task5_name(frm) { update_task_label(frm, 5); },\n});\n\n// loop through all tasks\nfunction update_all_task_labels(frm) {\n    for (let i = 1; i <= 5; i++) {\n        update_task_label(frm, i);\n    }\n}\n\nfunction update_task_label(frm, taskNum) {\n    let field_name = `task${taskNum}_name`;\n    let section_fieldname = `task_${taskNum}_section`;\n    let value = frm.doc[field_name] || `Task ${taskNum}`;\n    let label_text = `Task${taskNum} - ${value}`;\n\n    // Update metadata\n    frm.set_df_property(section_fieldname, \"label\", label_text);\n\n    // Force UI update without breaking arrow\n    setTimeout(() => {\n        let section = frm.fields_dict[section_fieldname];\n        if (section && section.wrapper) {\n            let header = $(section.wrapper).find(\".section-head\");\n\n            // Remove old text nodes\n            header.contents().filter(function() {\n                return this.nodeType === 3;\n            }).remove();\n\n            // Insert new label after the arrow\n            let arrow = header.find(\".caret\");\n            if (arrow.length) {\n                arrow.after(\" \" + label_text);\n            } else {\n                header.prepend(label_text + \" \");\n            }\n        }\n    }, 50);\n}",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Vehicle Purchase Order",
+  "enabled": 1,
+  "modified": "2026-03-18 16:20:13.730746",
+  "module": "Vehicle",
+  "name": "Vehicle Purchase Order Dynamic Labels",
+  "script": "frappe.ui.form.on(\"Vehicle Purchase Order\", {\n    refresh(frm) {\n        update_all_task_labels(frm);\n    },\n\n    // listen to any task field change dynamically\n    task1_name(frm) { update_task_label(frm, 1); },\n    task2_name(frm) { update_task_label(frm, 2); },\n    task3_name(frm) { update_task_label(frm, 3); },\n    task4_name(frm) { update_task_label(frm, 4); },\n    task5_name(frm) { update_task_label(frm, 5); },\n});\n\n// loop through all tasks\nfunction update_all_task_labels(frm) {\n    for (let i = 1; i <= 5; i++) {\n        update_task_label(frm, i);\n    }\n}\n\nfunction update_task_label(frm, taskNum) {\n    let field_name = `task${taskNum}_name`;\n    let section_fieldname = `task_${taskNum}_section`;\n    let value = frm.doc[field_name] || `Task ${taskNum}`;\n    let label_text = `Task${taskNum} - ${value}`;\n\n    // Update metadata\n    frm.set_df_property(section_fieldname, \"label\", label_text);\n\n    // Force UI update without breaking arrow\n    setTimeout(() => {\n        let section = frm.fields_dict[section_fieldname];\n        if (section && section.wrapper) {\n            let header = $(section.wrapper).find(\".section-head\");\n\n            // Remove old text nodes\n            header.contents().filter(function() {\n                return this.nodeType === 3;\n            }).remove();\n\n            // Insert new label after the arrow\n            let arrow = header.find(\".caret\");\n            if (arrow.length) {\n                arrow.after(\" \" + label_text);\n            } else {\n                header.prepend(label_text + \" \");\n            }\n        }\n    }, 50);\n}",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Vehicle Purchase Order",
+  "enabled": 1,
+  "modified": "2026-03-19 15:14:57.427189",
+  "module": "Vehicle",
+  "name": "create purchase order from job quote",
+  "script": "frappe.ui.form.on(\"Vehicle Purchase Order\", {\n    job_quote(frm) {\n        if (!frm.doc.job_quote) return;\n\n        frappe.call({\n            method: \"vehicle.vehicle.doctype.vehicle_purchase_order.vehicle_purchase_order.get_job_quote\",\n            args: {\n                source_name: frm.doc.job_quote\n            },\n            callback: function(r) {\n                if (r.message) {\n                    // clear all tables first\n                    for (let i = 1; i <= 10; i++) {\n                        frm.clear_table(`table_${i}`);\n                    }\n\n                    // set all values from server\n                    frm.set_value(r.message);\n\n                    frm.refresh();\n                }\n            }\n        });\n    }\n});",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "GRV",
+  "enabled": 1,
+  "modified": "2026-03-26 16:13:21.583809",
+  "module": "Vehicle",
+  "name": "create grv order from job quote",
+  "script": "frappe.ui.form.on(\"GRV\", {\n    grv(frm) {\n        if (!frm.doc.purchase_order) return;\n\n        frappe.call({\n            method: \"vehicle.vehicle.doctype.grv.grv.get_vehicle_order\",\n            args: {\n                source_name: frm.doc.purchase_order\n            },\n            callback: ({ message }) => {\n                if (!message) return;\n\n                // 🔹 1. Set simple fields (EXCLUDE purchase_order)\n                let simple_fields = {};\n\n                Object.keys(message).forEach(key => {\n                    if (!key.startsWith(\"table_\") && key !== \"purchase_order\") {\n                        simple_fields[key] = message[key];\n                    }\n                });\n\n                frm.set_value(simple_fields);\n\n                // 🔹 2. Populate child tables\n                for (let i = 1; i <= 10; i++) {\n                    let table_name = `table_${i}`;\n                    frm.clear_table(table_name);\n\n                    (message[table_name] || []).forEach(row => {\n                        let child = frm.add_child(table_name);\n\n                        child.item_code = row.item_code ? String(row.item_code) : \"\";\n                        child.item_name = row.item_name || \"\";\n                        child.description = row.description || \"\";\n                        child.qty = row.qty || 0;\n                        child.rate = row.rate || 0;\n                        child.balance_qty = row.balance_qty || 0;\n                        child.amount = row.amount || 0;\n                        child.supplier = row.supplier || 0;\n                    });\n\n                    frm.refresh_field(table_name);\n                }\n\n                frm.refresh();\n            }\n        });\n    },\n\n    purchase_order(frm) {\n        if (frm.doc.purchase_order) {\n            frm.trigger(\"grv\");\n        }\n    }\n});",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "GRV",
+  "enabled": 1,
+  "modified": "2026-04-02 12:12:02.209296",
+  "module": "Vehicle",
+  "name": "grv item add qty",
+  "script": "// 🔹 Global tracker to prevent alert spam\nif (!window.grv_alerts) window.grv_alerts = {};\n\nfrappe.ui.form.on(\"GRV\", {\n    onload: frm => update_status(frm),\n    refresh: frm => update_status(frm),\n    validate: frm => update_status(frm)\n});\n\n// 1️⃣ ATTACH CHILD DOCTYPE EVENTS (ONLY ONCE - OUTSIDE THE LOOP)\nfrappe.ui.form.on(\"Maintainance Type GRV\", {\n    balance_qty: frm => update_status(frm),\n    received_qty: frm => update_status(frm),\n    qty: frm => update_status(frm),\n\n    add_qty: function(frm, cdt, cdn) {\n        const row = locals[cdt][cdn];\n        if (!row) return;\n\n        const alert_key = `${cdn}_no_bal`;\n\n        // 🛑 Prevent Spam Alerts\n        if (flt(row.balance_qty) <= 0) {\n            if (!window.grv_alerts[alert_key]) {\n                frappe.msgprint({\n                    title: __('No balance left'),\n                    message: __(`Item <b>${row.item_code}</b> has no remaining balance.`),\n                    indicator: 'red'\n                });\n                window.grv_alerts[alert_key] = true;\n                setTimeout(() => { delete window.grv_alerts[alert_key]; }, 3000);\n            }\n            return;\n        }\n\n        // 🔹 Create Dialog (Now only triggers ONCE)\n        const d = new frappe.ui.Dialog({\n            title: __(\"Edit Item: {0}\", [row.item_code]),\n            fields: [\n                { label: \"Item Code\", fieldname: \"item_code\", fieldtype: \"Data\", default: row.item_code, read_only: 1 },\n                { label: \"Balance Left\", fieldname: \"balance_qty\", fieldtype: \"Float\", default: row.balance_qty, read_only: 1 },\n                { label: \"Qty to Add\", fieldname: \"qty\", fieldtype: \"Float\", default: 1, reqd: 1 }\n            ],\n            primary_action_label: \"Save and Submit\",\n            primary_action(values) {\n                if (flt(values.qty) > flt(row.balance_qty)) {\n                    frappe.msgprint({ title: __('Invalid Qty'), message: __('Cannot exceed balance!'), indicator: 'red' });\n                    return;\n                }\n\n                frappe.call({\n                    method: \"vehicle.vehicle.doctype.grv.grv.process_grv_item\",\n                    args: {\n                        item_code: row.item_code,\n                        qty: values.qty,\n                        purchase_order: frm.doc.purchase_order\n                    },\n                    callback: function(r) {\n                        if (r.message && r.message.success) {\n                            frappe.model.set_value(cdt, cdn, {\n                                \"balance_qty\": flt(row.balance_qty) - flt(values.qty),\n                                \"received_qty\": flt(row.received_qty || 0) + flt(values.qty),\n                                \"submitted\": 1\n                            });\n\n                            d.hide();\n                            update_status(frm); \n                            frm.save_or_update();\n                            frappe.show_alert({message: __('Success'), indicator: 'green'});\n                        } else {\n                            frappe.msgprint(__('Error: ') + (r.message?.msg || 'Failed'));\n                        }\n                    }\n                });\n            }\n        });\n        d.show();\n    }\n});\n\n// 2️⃣ ATTACH PARENT TABLE EVENTS (THE LOOP IS FOR FIELDNAMES ONLY)\nconst child_tables = [\"table_1\",\"table_2\",\"table_3\",\"table_4\",\"table_5\",\"table_6\",\"table_7\",\"table_8\",\"table_9\",\"table_10\"];\n\nchild_tables.forEach(table_field => {\n    frappe.ui.form.on(\"GRV\", {\n        [`${table_field}_add`]: frm => update_status(frm),\n        [`${table_field}_remove`]: frm => update_status(frm)\n    });\n});\n\n// 3️⃣ STATUS LOGIC\nfunction update_status(frm) {\n    let has_balance = false;\n    let any_items_exist = false;\n\n    for (let table_field of child_tables) {\n        let rows = frm.doc[table_field] || [];\n        if (rows.length > 0) {\n            any_items_exist = true;\n            if (rows.some(r => flt(r.balance_qty) > 0)) {\n                has_balance = true;\n                break; \n            }\n        }\n    }\n\n    if (!any_items_exist) return;\n\n    const new_status = has_balance ? \"Partial Received\" : \"Total Received\";\n    if (frm.doc.grv_status !== new_status) {\n        frm.set_value(\"grv_status\", new_status);\n    }\n}",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Job Quote",
+  "enabled": 1,
+  "modified": "2026-04-02 14:25:48.861042",
+  "module": "Vehicle",
+  "name": "calculate amounts on qty change",
+  "script": "frappe.ui.form.on('Maintainance Type', {\n    qty: trigger_all,\n    rate: trigger_all,\n    buying_price: trigger_all,\n\n    refresh: function(frm) {\n        calculate_totals(frm);\n    }\n});\n\nfunction trigger_all(frm, cdt, cdn) {\n    calculate_row_amounts(cdt, cdn);\n    calculate_totals(frm);\n}\n\n\n// 🔹 ROW LEVEL (for UI display only)\nfunction calculate_row_amounts(cdt, cdn) {\n    let row = locals[cdt][cdn];\n\n    let qty = row.qty || 0;\n    let rate = row.rate || 0;\n    let buying = row.buying_price || 0;\n\n    let amount = qty * rate;\n    let buying_amount = qty * buying;\n\n    frappe.model.set_value(cdt, cdn, \"amount\", amount);\n    frappe.model.set_value(cdt, cdn, \"buying_amount\", buying_amount);\n}\n\n\n// 🔹 TOTALS (REAL SOURCE OF TRUTH)\nfunction calculate_totals(frm) {\n\n    let grand_qty = 0;\n    let grand_amount = 0;\n    let grand_buying_amount = 0;\n\n    for (let i = 1; i <= 10; i++) {\n\n        let table_name = `table_${i}`;\n        let total_qty_field = `task${i}_total_qty`;\n        let total_amount_field = `task${i}_total_amount`;\n        let total_buying_field = `task${i}_total_buying_amount`;\n\n        let rows = frm.doc[table_name] || [];\n\n        let table_qty = 0;\n        let table_amount = 0;\n        let table_buying = 0;\n\n        rows.forEach(r => {\n            let qty = r.qty || 0;\n            let rate = r.rate || 0;\n            let buying = r.buying_price || 0;\n\n            // 🔥 ALWAYS compute (don’t trust stored values)\n            let amount = qty * rate;\n            let buying_amount = qty * buying;\n\n            table_qty += qty;\n            table_amount += amount;\n            table_buying += buying_amount;\n        });\n\n        // 🔹 set per table\n        frm.set_value(total_qty_field, table_qty);\n        frm.set_value(total_amount_field, table_amount);\n        frm.set_value(total_buying_field, table_buying);\n\n        // 🔹 accumulate\n        grand_qty += table_qty;\n        grand_amount += table_amount;\n        grand_buying_amount += table_buying;\n    }\n\n    // 🔥 GRAND TOTALS\n    frm.set_value(\"total_quantity\", grand_qty);\n    frm.set_value(\"total_amount\", grand_amount);\n    frm.set_value(\"total_buying_amount\", grand_buying_amount);\n\n    // 🔥 OPTIONAL (boss move)\n    // frm.set_value(\"total_profit\", grand_amount - grand_buying_amount);\n\n    frm.refresh_fields();\n}",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Part Issue",
+  "enabled": 1,
+  "modified": "2026-03-26 10:10:33.316826",
+  "module": "Vehicle",
+  "name": "create issue from job quote",
+  "script": "frappe.ui.form.on(\"Part Issue\", {\n    job_quote(frm) {\n        if (!frm.doc.job_quote) return;\n\n        frappe.call({\n            method: \"vehicle.vehicle.doctype.part_issue.part_issue.get_job_quote\",\n            args: {\n                source_name: frm.doc.job_quote\n            },\n            callback: function(r) {\n                if (r.message) {\n                    // clear all tables first\n                    for (let i = 1; i <= 10; i++) {\n                        frm.clear_table(`table_${i}`);\n                    }\n\n                    // set all values from server\n                    frm.set_value(r.message);\n\n                    frm.refresh();\n                }\n            }\n        });\n    }\n});",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Part Issue",
+  "enabled": 1,
+  "modified": "2026-03-26 10:12:48.827384",
+  "module": "Vehicle",
+  "name": "Dynamic copy of fields",
+  "script": "frappe.ui.form.on(\"Part Issue\", {\n    refresh(frm) {\n        update_all_task_labels(frm);\n    },\n\n    // listen to any task field change dynamically\n    task1_name(frm) { update_task_label(frm, 1); },\n    task2_name(frm) { update_task_label(frm, 2); },\n    task3_name(frm) { update_task_label(frm, 3); },\n    task4_name(frm) { update_task_label(frm, 4); },\n    task5_name(frm) { update_task_label(frm, 5); },\n});\n\n// loop through all tasks\nfunction update_all_task_labels(frm) {\n    for (let i = 1; i <= 5; i++) {\n        update_task_label(frm, i);\n    }\n}\n\nfunction update_task_label(frm, taskNum) {\n    let field_name = `task${taskNum}_name`;\n    let section_fieldname = `task_${taskNum}_section`;\n    let value = frm.doc[field_name] || `Task ${taskNum}`;\n    let label_text = `Task${taskNum} - ${value}`;\n\n    // Update metadata\n    frm.set_df_property(section_fieldname, \"label\", label_text);\n\n    // Force UI update without breaking arrow\n    setTimeout(() => {\n        let section = frm.fields_dict[section_fieldname];\n        if (section && section.wrapper) {\n            let header = $(section.wrapper).find(\".section-head\");\n\n            // Remove old text nodes\n            header.contents().filter(function() {\n                return this.nodeType === 3;\n            }).remove();\n\n            // Insert new label after the arrow\n            let arrow = header.find(\".caret\");\n            if (arrow.length) {\n                arrow.after(\" \" + label_text);\n            } else {\n                header.prepend(label_text + \" \");\n            }\n        }\n    }, 50);\n}",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Job Quote",
+  "enabled": 1,
+  "modified": "2026-03-28 10:11:32.258096",
+  "module": "Vehicle",
+  "name": "wip change in job quote",
+  "script": "frappe.ui.form.on('Job Quote', {\n    refresh: function(frm) {\n\n        // 🔹 Convert to WIP\n        frm.add_custom_button(\"Convert to WIP\", function() {\n\n            if (frm.doc.job_wip) {\n                frappe.msgprint(\"Quote already converted to WIP\");\n                return;\n            }\n\n            if (frm.doc.job_status === \"Quotation\" && !frm.doc.job_wip) {\n                frappe.call({\n                    method: \"vehicle.api.convert_quote_to_wip\",\n                    args: {\n                        job_quote: frm.doc.name\n                    },\n                    callback: function(r) {\n                        if (!r.exc) {\n                            frm.reload_doc();\n                            frappe.msgprint(\"Converted to WIP\");\n                        }\n                    }\n                });\n            } else {\n                frappe.msgprint(\"Only Quotation can be converted\");\n            }\n\n        }, __(\"Actions\"));\n\n\n        // 🔥 Auto Issue All (hide ONLY for Quotation)\n        if (frm.doc.status !== \"Quotation\") {\n            frm.add_custom_button(\"Auto Issue All\", function() {\n\n                frappe.call({\n                    method: \"vehicle.api.auto_issue_all\",\n                    args: {\n                        job_quote: frm.doc.name\n                    },\n                    callback: function(r) {\n                        if (!r.exc) {\n                            frm.reload_doc();\n                            frappe.msgprint(\"All items fully issued\");\n                        }\n                    }\n                });\n\n            }, __(\"Actions\"));\n        }\n    }\n});",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Job Quote",
+  "enabled": 1,
+  "modified": "2026-03-27 14:46:02.912268",
+  "module": "Vehicle",
+  "name": "get selling price for quotes",
+  "script": "frappe.ui.form.on('Maintainance Type', {\n    item_code: function(frm, cdt, cdn) {\n        let row = locals[cdt][cdn];\n\n        if (row.item_code) {\n            frappe.call({\n                method: \"vehicle.api.get_item_prices\", // 🔥 updated method\n                args: { item_code: row.item_code },\n                callback: function(r) {\n                    if (r.message) {\n                        let selling = r.message.selling_price || 0;\n                        let buying = r.message.buying_price || 0;\n\n                        // 🔹 set values\n                        frappe.model.set_value(cdt, cdn, \"rate\", selling);\n                        frappe.model.set_value(cdt, cdn, \"buying_price\", buying);\n\n                        // 🔥 calculate margin\n                        let margin = selling - buying;\n                        frappe.model.set_value(cdt, cdn, \"margin\", margin);\n                    }\n                }\n            });\n        }\n    },\n\n    // 🔥 recalc margin if user edits manually\n    rate: function(frm, cdt, cdn) {\n        calculate_margin(cdt, cdn);\n    },\n\n    buying_price: function(frm, cdt, cdn) {\n        calculate_margin(cdt, cdn);\n    }\n});\n\nfunction calculate_margin(cdt, cdn) {\n    let row = locals[cdt][cdn];\n\n    let selling = row.rate || 0;\n    let buying = row.buying_price || 0;\n\n    let margin = buying ? ((selling - buying) / buying) * 100 : 0;\n\n    frappe.model.set_value(cdt, cdn, \"margin\", margin);\n}",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "GRV",
+  "enabled": 0,
+  "modified": "2026-04-02 12:10:17.867568",
+  "module": "Vehicle",
+  "name": "grv status",
+  "script": "// 🔹 Global tracker to stop multiple alerts per session\nif (!window.grv_alerts) window.grv_alerts = {};\n\nfrappe.ui.form.on(\"Maintainance Type GRV\", {\n    add_qty: function(frm, cdt, cdn) {\n        const row = locals[cdt][cdn];\n        if (!row) return;\n\n        // 🆔 Create a truly unique key for this row\n        const alert_key = `${cdn}_no_bal`;\n\n        // 🛑 1. CHECK BALANCE & PREVENT SPAM\n        if (!row.balance_qty || flt(row.balance_qty) <= 0) {\n            if (!window.grv_alerts[alert_key]) {\n                frappe.msgprint({\n                    title: __('No balance left'),\n                    message: __(`Item <b>${row.item_code}</b> has no remaining balance.`),\n                    indicator: 'red'\n                });\n                window.grv_alerts[alert_key] = true; // Lock the alert\n                \n                // Auto-unlock after 3 seconds so they can click again later if needed\n                setTimeout(() => { delete window.grv_alerts[alert_key]; }, 3000);\n            }\n            return;\n        }\n\n        // 🔹 2. CREATE DIALOG\n        const d = new frappe.ui.Dialog({\n            title: __(\"Edit Item: {0}\", [row.item_code]),\n            fields: [\n                { label: \"Item Code\", fieldname: \"item_code\", fieldtype: \"Data\", default: row.item_code, read_only: 1 },\n                { label: \"Balance Left\", fieldname: \"balance_qty\", fieldtype: \"Float\", default: row.balance_qty, read_only: 1 },\n                { label: \"Qty to Add\", fieldname: \"qty\", fieldtype: \"Float\", default: 1, reqd: 1 }\n            ],\n            primary_action_label: \"Save and Submit\",\n            primary_action(values) {\n                if (flt(values.qty) > flt(row.balance_qty)) {\n                    frappe.msgprint({\n                        title: __('Invalid Quantity'),\n                        message: __('Qty cannot exceed balance left! ⚠️'),\n                        indicator: 'red'\n                    });\n                    return;\n                }\n\n                // 🔹 3. BACKEND CALL\n                frappe.call({\n                    method: \"vehicle.vehicle.doctype.grv.grv.process_grv_item\",\n                    args: {\n                        item_code: row.item_code,\n                        qty: values.qty,\n                        purchase_order: frm.doc.purchase_order\n                    },\n                    callback: function(r) {\n                        if (r.message && r.message.success) {\n                            // Update locally\n                            const new_balance = flt(row.balance_qty) - flt(values.qty);\n                            const new_received = flt(row.received_qty || 0) + flt(values.qty);\n\n                            frappe.model.set_value(cdt, cdn, \"balance_qty\", new_balance);\n                            frappe.model.set_value(cdt, cdn, \"received_qty\", new_received);\n                            frappe.model.set_value(cdt, cdn, \"submitted\", 1);\n\n                            // Close UI\n                            d.hide();\n                            \n                            // 🔥 Recalculate Status & Save\n                            update_status(frm);\n                            frm.save_or_update();\n\n                            frappe.show_alert({message: __('Row updated successfully! 🔥'), indicator: 'green'});\n                        } else {\n                            frappe.msgprint(__('Error processing item: ') + (r.message?.msg || 'Unknown error'));\n                        }\n                    }\n                });\n            }\n        });\n\n        d.show();\n    }\n});\n\n// 🔹 4. MULTI-TABLE STATUS UPDATER (The \"table_1\" to \"table_10\" logic)\nfunction update_status(frm) {\n    const child_tables = [\"table_1\",\"table_2\",\"table_3\",\"table_4\",\"table_5\",\"table_6\",\"table_7\",\"table_8\",\"table_9\",\"table_10\"];\n    let has_balance = false;\n\n    for (let table_field of child_tables) {\n        let rows = frm.doc[table_field] || [];\n        if (rows.some(r => flt(r.balance_qty) > 0)) {\n            has_balance = true;\n            break; \n        }\n    }\n\n    const new_status = has_balance ? \"Partial Received\" : \"Total Received\";\n    if (frm.doc.grv_status !== new_status) {\n        frm.set_value(\"status\", new_status);\n    }\n}",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Job Quote",
+  "enabled": 1,
+  "modified": "2026-04-02 16:29:43.917354",
+  "module": "Vehicle",
+  "name": "split invoice",
+  "script": "frappe.ui.form.on('Job Quote', {\n\n    refresh: function(frm) {\n        toggle_fields(frm);\n    },\n\n    job_status: function(frm) {\n        toggle_fields(frm);\n    },\n\n    split_invoice: function(frm) {\n        // If checkbox ticked, show insurance_company\n        if(frm.doc.split_invoice) {\n            frm.set_df_property('insurance_company', 'hidden', 0);\n            frm.set_df_property('insurance_company', 'reqd', 1);\n        } else {\n            frm.set_df_property('insurance_company', 'hidden', 1);\n            frm.set_df_property('insurance_company', 'reqd', 0);\n        }\n    }\n\n});\n\nfunction toggle_fields(frm) {\n    // Show split_invoice only if job_status is Work In Progress\n    if(frm.doc.job_status && frm.doc.job_status === \"In Progress\") {\n        frm.set_df_property('split_invoice', 'hidden', 0);\n    } else {\n        frm.set_df_property('split_invoice', 'hidden', 1);\n        // hide insurance_company too just in case\n        frm.set_df_property('insurance_company', 'hidden', 1);\n        frm.set_df_property('insurance_company', 'reqd', 0);\n        frm.set_value('split_invoice', 0); // untick if hidden\n    }\n}",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Vehicle Purchase Order",
+  "enabled": 1,
+  "modified": "2026-04-02 16:35:59.729684",
+  "module": "Vehicle",
+  "name": "hide total fields for selling in vehicle purchase",
+  "script": "frappe.ui.form.on('Vehicle Purchase Order', {\n    refresh: function(frm) {\n        // Loop through task1_total_amount -> task10_total_amount\n        for (let i = 1; i <= 10; i++) {\n            let fieldname = `task${i}_total_amount`;\n            // check if field exists before hiding\n            if (frm.fields_dict[fieldname]) {\n                frm.set_df_property(fieldname, 'hidden', 1);\n            }\n        }\n    }\n});",
+  "view": "Form"
+ }
+]

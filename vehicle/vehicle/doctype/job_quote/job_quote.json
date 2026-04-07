@@ -1,0 +1,686 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-03-18 08:58:47.321169",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "vehicle_tab",
+  "total_amount2",
+  "reg_number",
+  "car_name",
+  "engine_number",
+  "model",
+  "color",
+  "column_break_svfi",
+  "total_quantity2",
+  "fuel",
+  "year_model",
+  "make",
+  "column_break_xtli",
+  "speedometer",
+  "body_type",
+  "chasis",
+  "customer_tab",
+  "split_invoice",
+  "customer",
+  "insurance_company",
+  "job_status",
+  "job_wip",
+  "amended_from",
+  "column_break_sybl",
+  "total_amount1",
+  "total_quantity1",
+  "job_quote",
+  "details_tab",
+  "section_break_aqwu",
+  "column_break_orgl",
+  "naming_series",
+  "total_amount",
+  "total_buying_amount",
+  "column_break_akth",
+  "quotation",
+  "total_quantity",
+  "task_1_section",
+  "task1_name",
+  "table_1",
+  "task1_total_amount",
+  "task1_total_qty",
+  "task1_total_buying_amount",
+  "task_2_section",
+  "task2_name",
+  "table_2",
+  "task2_total_qty",
+  "task2_total_amount",
+  "task2_total_buying_amount",
+  "task_3_section",
+  "task3_name",
+  "table_3",
+  "task3_total_qty",
+  "task3_total_amount",
+  "task3_total_buying_amount",
+  "task_4_section",
+  "task4_name",
+  "table_4",
+  "task4_total_qty",
+  "task4_total_amount",
+  "task4_total_buying_amount",
+  "task_5_section",
+  "task5_name",
+  "table_5",
+  "task5_total_qty",
+  "task5_total_amount",
+  "task5_total_buying_amount",
+  "task_6_section",
+  "table_6",
+  "task6_total_amount",
+  "task6_total_buying_amount",
+  "task6_total_qty",
+  "task_7_section",
+  "table_7",
+  "task7_total_amount",
+  "task7_total_buying_amount",
+  "task7_total_qty",
+  "task_8_section",
+  "table_8",
+  "task8_total_amount",
+  "task8_total_buying_amount",
+  "task8_total_qty",
+  "task_9_section",
+  "table_9",
+  "task9_total_amount",
+  "task9_total_buying_amount",
+  "task9_total_qty",
+  "task_10_section",
+  "table_10",
+  "task10_total_buying_amount",
+  "task10_total_amount",
+  "task10_total_qty"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_aqwu",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_orgl",
+   "fieldtype": "Column Break"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "task_1_section",
+   "fieldtype": "Section Break",
+   "label": "Task 1"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "task_2_section",
+   "fieldtype": "Section Break",
+   "label": "Task 2"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "task_3_section",
+   "fieldtype": "Section Break",
+   "label": "Task 3"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "task_4_section",
+   "fieldtype": "Section Break",
+   "label": "Task 4"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "task_5_section",
+   "fieldtype": "Section Break",
+   "label": "Task 5"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "task_6_section",
+   "fieldtype": "Section Break",
+   "label": "Task 6"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "task_7_section",
+   "fieldtype": "Section Break",
+   "label": "Task 7"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "task_8_section",
+   "fieldtype": "Section Break",
+   "label": "Task 8"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "task_9_section",
+   "fieldtype": "Section Break",
+   "label": "Task 9"
+  },
+  {
+   "fieldname": "vehicle_tab",
+   "fieldtype": "Tab Break",
+   "label": "Vehicle"
+  },
+  {
+   "fieldname": "details_tab",
+   "fieldtype": "Tab Break",
+   "label": "Details"
+  },
+  {
+   "fieldname": "color",
+   "fieldtype": "Data",
+   "label": "Color"
+  },
+  {
+   "fieldname": "model",
+   "fieldtype": "Link",
+   "label": "Model",
+   "options": "Model"
+  },
+  {
+   "allow_in_quick_entry": 1,
+   "fieldname": "engine_number",
+   "fieldtype": "Link",
+   "in_filter": 1,
+   "in_global_search": 1,
+   "in_preview": 1,
+   "in_standard_filter": 1,
+   "label": "Engine Number",
+   "options": "Engine Number"
+  },
+  {
+   "fieldname": "fuel",
+   "fieldtype": "Select",
+   "label": "Fuel",
+   "options": "Petrol\nDiesel"
+  },
+  {
+   "fieldname": "make",
+   "fieldtype": "Link",
+   "label": "Make",
+   "options": "Vehicle Make"
+  },
+  {
+   "allow_in_quick_entry": 1,
+   "fieldname": "reg_number",
+   "fieldtype": "Link",
+   "in_filter": 1,
+   "in_global_search": 1,
+   "in_list_view": 1,
+   "in_preview": 1,
+   "in_standard_filter": 1,
+   "label": "Reg Number",
+   "options": "Reg Number",
+   "reqd": 1
+  },
+  {
+   "fieldname": "speedometer",
+   "fieldtype": "Float",
+   "label": "Speedometer"
+  },
+  {
+   "fieldname": "body_type",
+   "fieldtype": "Data",
+   "label": "Body Type"
+  },
+  {
+   "fieldname": "chasis",
+   "fieldtype": "Link",
+   "label": "Chasis",
+   "options": "VN Chasis"
+  },
+  {
+   "fieldname": "year_model",
+   "fieldtype": "Data",
+   "label": "Year Model"
+  },
+  {
+   "fieldname": "column_break_svfi",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_xtli",
+   "fieldtype": "Column Break"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "task_10_section",
+   "fieldtype": "Section Break",
+   "label": "Task 10"
+  },
+  {
+   "fieldname": "total_amount",
+   "fieldtype": "Float",
+   "label": "Total Amount ",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_quantity",
+   "fieldtype": "Float",
+   "label": "Total Quantity ",
+   "read_only": 1
+  },
+  {
+   "fieldname": "task1_total_amount",
+   "fieldtype": "Float",
+   "label": "Task1 Total Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "task1_total_qty",
+   "fieldtype": "Float",
+   "label": "Task1 Total Qty",
+   "read_only": 1
+  },
+  {
+   "fieldname": "task1_name",
+   "fieldtype": "Data",
+   "label": "Task1 Name"
+  },
+  {
+   "fieldname": "task2_name",
+   "fieldtype": "Data",
+   "label": "Task2 Name"
+  },
+  {
+   "fieldname": "task2_total_qty",
+   "fieldtype": "Float",
+   "label": "Task2 Total Qty ",
+   "read_only": 1
+  },
+  {
+   "fieldname": "customer_tab",
+   "fieldtype": "Tab Break",
+   "label": "Customer"
+  },
+  {
+   "fieldname": "column_break_sybl",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "task3_name",
+   "fieldtype": "Data",
+   "label": "Task3 Name"
+  },
+  {
+   "fieldname": "task3_total_qty",
+   "fieldtype": "Float",
+   "label": "Task3 Total Qty ",
+   "read_only": 1
+  },
+  {
+   "fieldname": "task4_name",
+   "fieldtype": "Data",
+   "label": "Task4 Name "
+  },
+  {
+   "fieldname": "task4_total_qty",
+   "fieldtype": "Float",
+   "label": "Task4 Total Qty ",
+   "read_only": 1
+  },
+  {
+   "fieldname": "task5_name",
+   "fieldtype": "Data",
+   "label": "Task5 Name  "
+  },
+  {
+   "fieldname": "task5_total_qty",
+   "fieldtype": "Float",
+   "label": "Task5 Total Qty  ",
+   "read_only": 1
+  },
+  {
+   "fieldname": "table_2",
+   "fieldtype": "Table",
+   "options": "Maintainance Type"
+  },
+  {
+   "fieldname": "table_3",
+   "fieldtype": "Table",
+   "options": "Maintainance Type"
+  },
+  {
+   "fieldname": "table_4",
+   "fieldtype": "Table",
+   "options": "Maintainance Type"
+  },
+  {
+   "fieldname": "table_5",
+   "fieldtype": "Table",
+   "options": "Maintainance Type"
+  },
+  {
+   "fieldname": "table_6",
+   "fieldtype": "Table",
+   "options": "Maintainance Type"
+  },
+  {
+   "fieldname": "table_7",
+   "fieldtype": "Table",
+   "options": "Maintainance Type"
+  },
+  {
+   "fieldname": "table_8",
+   "fieldtype": "Table",
+   "options": "Maintainance Type"
+  },
+  {
+   "fieldname": "table_9",
+   "fieldtype": "Table",
+   "options": "Maintainance Type"
+  },
+  {
+   "fieldname": "table_10",
+   "fieldtype": "Table",
+   "options": "Maintainance Type"
+  },
+  {
+   "fieldname": "table_1",
+   "fieldtype": "Table",
+   "options": "Maintainance Type"
+  },
+  {
+   "fieldname": "task2_total_amount",
+   "fieldtype": "Float",
+   "label": "Task2 Total  Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "task3_total_amount",
+   "fieldtype": "Float",
+   "label": "Task3 Total Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "task4_total_amount",
+   "fieldtype": "Float",
+   "label": "Task4 Total  Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "task5_total_amount",
+   "fieldtype": "Float",
+   "label": "Task5 Total   ",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Job Quote",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "column_break_akth",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "quotation",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Quotation",
+   "options": "Quotation"
+  },
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Naming Series",
+   "options": "JQ-.YYYY.-."
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_filter": 1,
+   "in_global_search": 1,
+   "in_list_view": 1,
+   "in_preview": 1,
+   "in_standard_filter": 1,
+   "label": "Customer Name",
+   "options": "Customer",
+   "reqd": 1
+  },
+  {
+   "allow_in_quick_entry": 1,
+   "fieldname": "car_name",
+   "fieldtype": "Link",
+   "in_filter": 1,
+   "in_global_search": 1,
+   "in_list_view": 1,
+   "in_preview": 1,
+   "in_standard_filter": 1,
+   "label": "Car Name",
+   "options": "Car Name",
+   "reqd": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "job_wip",
+   "fieldtype": "Link",
+   "label": "Job WIP",
+   "options": "Job Quote",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "job_quote",
+   "fieldtype": "Link",
+   "label": "Job Quote",
+   "options": "Job Quote",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "default": "Quotation",
+   "fieldname": "job_status",
+   "fieldtype": "Link",
+   "in_filter": 1,
+   "in_global_search": 1,
+   "in_list_view": 1,
+   "in_preview": 1,
+   "in_standard_filter": 1,
+   "label": "Job Status",
+   "no_copy": 1,
+   "options": "Task Status",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_amount1",
+   "fieldtype": "Data",
+   "label": "Total Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_quantity1",
+   "fieldtype": "Data",
+   "label": "Total Quantity",
+   "read_only": 1
+  },
+  {
+   "allow_in_quick_entry": 1,
+   "fieldname": "total_amount2",
+   "fieldtype": "Data",
+   "in_filter": 1,
+   "in_global_search": 1,
+   "in_preview": 1,
+   "in_standard_filter": 1,
+   "label": "Total Amount",
+   "options": "Reg Number",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_quantity2",
+   "fieldtype": "Data",
+   "label": "Total Quantity",
+   "read_only": 1
+  },
+  {
+   "fieldname": "task1_total_buying_amount",
+   "fieldtype": "Float",
+   "label": "Task1 Total Buying",
+   "read_only": 1
+  },
+  {
+   "fieldname": "task2_total_buying_amount",
+   "fieldtype": "Float",
+   "label": "Task2 Total Buying  ",
+   "read_only": 1
+  },
+  {
+   "fieldname": "task3_total_buying_amount",
+   "fieldtype": "Float",
+   "label": "Task3 Total Buying ",
+   "read_only": 1
+  },
+  {
+   "fieldname": "task4_total_buying_amount",
+   "fieldtype": "Float",
+   "label": "Task4 Total Buying",
+   "read_only": 1
+  },
+  {
+   "fieldname": "task5_total_buying_amount",
+   "fieldtype": "Float",
+   "label": "Task5 Total Buying",
+   "read_only": 1
+  },
+  {
+   "fieldname": "task6_total_buying_amount",
+   "fieldtype": "Float",
+   "label": "Task6 Total Buying"
+  },
+  {
+   "fieldname": "task7_total_buying_amount",
+   "fieldtype": "Float",
+   "label": "Task7 Total Buying"
+  },
+  {
+   "fieldname": "task8_total_buying_amount",
+   "fieldtype": "Float",
+   "label": "Task8 Total Buying"
+  },
+  {
+   "fieldname": "task9_total_buying_amount",
+   "fieldtype": "Float",
+   "label": "Task9 Total Buying"
+  },
+  {
+   "fieldname": "task10_total_buying_amount",
+   "fieldtype": "Float",
+   "label": "Task10 Total Buying"
+  },
+  {
+   "fieldname": "task6_total_qty",
+   "fieldtype": "Float",
+   "label": "Task6 Total Qty  "
+  },
+  {
+   "fieldname": "task7_total_qty",
+   "fieldtype": "Float",
+   "label": "Task7 Total Qty  "
+  },
+  {
+   "fieldname": "task8_total_qty",
+   "fieldtype": "Float",
+   "label": "Task8 Total Qty  "
+  },
+  {
+   "fieldname": "task9_total_qty",
+   "fieldtype": "Float",
+   "label": "Task9 Total Qty  "
+  },
+  {
+   "fieldname": "task10_total_qty",
+   "fieldtype": "Float",
+   "label": "Task10 Total Qty  "
+  },
+  {
+   "fieldname": "task6_total_amount",
+   "fieldtype": "Float",
+   "label": "Task6 Total  Amount"
+  },
+  {
+   "fieldname": "task7_total_amount",
+   "fieldtype": "Float",
+   "label": "Task7 Total  Amount"
+  },
+  {
+   "fieldname": "task8_total_amount",
+   "fieldtype": "Float",
+   "label": "Task8 Total  Amount"
+  },
+  {
+   "fieldname": "task9_total_amount",
+   "fieldtype": "Float",
+   "label": "Task9 Total  Amount"
+  },
+  {
+   "fieldname": "task10_total_amount",
+   "fieldtype": "Float",
+   "label": "Task10 Total  Amount"
+  },
+  {
+   "fieldname": "total_buying_amount",
+   "fieldtype": "Float",
+   "label": "Total Buying Amount  ",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "split_invoice",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Split Invoice"
+  },
+  {
+   "fieldname": "insurance_company",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "in_filter": 1,
+   "in_global_search": 1,
+   "in_list_view": 1,
+   "in_preview": 1,
+   "in_standard_filter": 1,
+   "label": "Company Name",
+   "options": "Customer"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-04-02 16:18:29.415740",
+ "modified_by": "Administrator",
+ "module": "Vehicle",
+ "name": "Job Quote",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "search_fields": "customer, job_status",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
